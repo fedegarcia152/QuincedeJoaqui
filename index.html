@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis 15 - Joaqui</title>
+
+  <!-- Tipografías cursiva manuscrita y complementaria elegante -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fondo dinámico de triángulos con relieve -->
+  <canvas id="triangle-bg" aria-hidden="true"></canvas>
+
+  <!-- Bolas de boliche flotantes -->
+  <div id="disco-layer" aria-hidden="true"></div>
+
+  <!-- Audio de fondo + Botón flotante -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="no crezcas mas.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button id="music-toggle" class="music-btn" type="button" aria-label="Activar o pausar música" title="Música">
+    <span class="music-icon" id="music-icon">🎵</span>
+    <span class="music-waves" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+  </button>
+
+  <main class="container">
+    <!-- 1. CABECERA (Foto 14) -->
+    <header class="hero-section">
+      <div class="hero-badge">Mis 15 Años</div>
+      <h1 class="hero-title">Joaqui</h1>
+
+      <div class="hero-photo-wrapper">
+        <div class="silver-ring"></div>
+        <img src="14.jfif" alt="Joaqui - Mis 15" class="hero-photo" />
+      </div>
+
+      <p class="hero-subtitle">Una noche mágica para celebrar juntos</p>
+      <div class="scroll-hint">Deslizá para recorrer mi historia ↓</div>
+    </header>
+
+    <!-- 2. LÍNEA DEL TIEMPO VERTICAL (0 a 14 años + Cartel 15 Cargando) -->
+    <section class="timeline-section" aria-label="Recorrido de 0 a 15 años">
+      <h2 class="section-title">De 0 a 15...</h2>
+      <p class="section-intro">Cada año fue un paso hermoso hasta llegar a este momento</p>
+
+      <div class="timeline" id="timeline">
+        <div class="timeline-line" aria-hidden="true"></div>
+
+        <!-- Los ítems 0 a 13 se generan ordenadamente desde script.js para mantener limpio el HTML -->
+        <div id="timeline-items"></div>
+
+        <!-- Recuadro especial del 14 (opcional en línea de tiempo o cierre antes del 15) -->
+        <article class="timeline-item left reveal-item">
+          <div class="timeline-dot">14</div>
+          <div class="timeline-card">
+            <span class="age-pill">14 Años</span>
+            <div class="photo-frame">
+              <img src="14.jfif" alt="Joaqui a los 14 años" loading="lazy" />
+            </div>
+          </div>
+        </article>
+
+        <!-- RECUADRO ANIMADO DEL 15 (Reemplazable por foto en el futuro) -->
+        <article class="timeline-item right reveal-item" id="item-15">
+          <div class="timeline-dot silver-dot">15</div>
+          <div class="timeline-card card-15">
+            <span class="age-pill silver-pill">¡Próximo Capítulo!</span>
+            <div class="loading-15-box" id="box-15-placeholder">
+              <div class="big-15">15</div>
+              <div class="loading-label">
+                <span>Cargando</span><span class="dots">...</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill"></div>
+              </div>
+              <small class="loading-sub">Preparando una noche inolvidable</small>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. FECHA, LUGAR, HORARIO Y DRESS CODE -->
+    <section class="details-section reveal-block">
+      <h2 class="section-title">¿Cuándo y Dónde?</h2>
+
+      <div class="details-grid">
+        <div class="detail-card">
+          <div class="detail-icon">📅</div>
+          <h3>Fecha</h3>
+          <p class="detail-main">Sábado 30 de Enero, 2027</p>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-icon">🕘</div>
+          <h3>Horario</h3>
+          <p class="detail-main">21:30 a 04:30 hs</p>
+        </div>
+
+        <div class="detail-card full-width">
+          <div class="detail-icon">📍</div>
+          <h3>Lugar</h3>
+          <p class="detail-main">Salón Mevir</p>
+          <p class="detail-sub">Calles Yerbal y Cerro Negro, Aiguá</p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Yerbal+y+Cerro+Negro,+Aigua,+Maldonado,+Uruguay"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-silver"
+          >
+            Ver ubicación en Google Maps 🗺️
+          </a>
+        </div>
+
+        <div class="detail-card full-width dresscode-card">
+          <div class="detail-icon">✨</div>
+          <h3>Dress Code</h3>
+          <p class="detail-main">Semi Formal a Formal 😉</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BANNER CUENTA REGRESIVA -->
+    <section class="countdown-banner reveal-block" aria-label="Cuenta regresiva">
+      <h2 class="countdown-title">Falta muy poco para brindar juntos</h2>
+      <div class="countdown-grid" id="countdown">
+        <div class="time-box">
+          <span class="time-num" id="cd-days">000</span>
+          <span class="time-label">Días</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="cd-hours">00</span>
+          <span class="time-label">Horas</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="cd-mins">00</span>
+          <span class="time-label">Min</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="cd-secs">00</span>
+          <span class="time-label">Seg</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONFIRMACIÓN POR WHATSAPP -->
+    <section class="rsvp-section reveal-block">
+      <h2 class="section-title">Confirmá tu Asistencia</h2>
+      <p class="section-text">
+        Tu presencia es lo más importante para mí. Confirmar hasta el Viernes 15 de Enero por WhatsApp así reservamos tu lugar:
+      </p>
+
+      <div class="rsvp-form-box">
+        <input
+          type="text"
+          id="guest-name"
+          class="guest-input"
+          placeholder="Escribí tu nombre y apellido..."
+          aria-label="Tu nombre y apellido"
+        />
+        <button type="button" id="whatsapp-btn" class="btn btn-whatsapp">
+          Confirmar por WhatsApp 💬
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. REGALO (CUENTA PREX) -->
+    <section class="gift-section reveal-block">
+      <div class="gift-card">
+        <div class="gift-icon">🎁</div>
+        <h2 class="section-title">Regalo</h2>
+        <p class="section-text">
+          Si deseás hacerme un presente, podés colaborar en mi cuenta Prex:
+        </p>
+
+        <div class="prex-box">
+          <span class="prex-label">Cuenta Prex</span>
+          <strong class="prex-number" id="prex-account">22755847</strong>
+          <button type="button" id="copy-prex-btn" class="btn btn-outline">
+            Copiar número 📋
+          </button>
+          <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CIERRE CON FRASE BRILLANTE -->
+    <footer class="closing-section reveal-block">
+      <blockquote class="shimmer-quote">
+        “Voy a ser un poquito más feliz, de lo que ya inmensamente soy, si podemos compartir este momento juntos.”
+      </blockquote>
+      <p class="closing-signature">Con todo mi cariño, Joaqui 💖</p>
+    </footer>
+  </main>
+
+  <!-- Librería GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
